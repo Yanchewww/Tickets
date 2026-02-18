@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Tickets.Models.Order>
+
+<div class="container mt-4">
+    <h2 class="text-danger">All System Orders (Admin Only)</h2>
+    <table class="table table-bordered mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer</th>
+                <th>Flight</th>
+                <th>Tickets</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Customer?.Email</td>
+                    <td>@item.Flight?.From</td>
+                    <td>@item.TicketsCount</td>
+                    <td>@item.OrderedOn</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

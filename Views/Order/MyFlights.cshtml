@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Tickets.Models.Order>
+<div class="container mt-4">
+    <h2>My Booked Flights</h2>
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Tickets</th>
+                <th>Ordered On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Flight.From</td>
+                    <td>@item.Flight.To</td>
+                    <td>@item.TicketsCount</td>
+                    <td>@item.OrderedOn.ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
